@@ -96,7 +96,7 @@ Commit the method together: its package with its snapshot and any `output/`, its
 ## 7. The pull request
 
 1. Add the method to `RIGHT_OUTPUTS` in `tests/tooling/test_data.py`: a hand-built output of its contract's shape, written from the one the method returned, since the tests hold every method to one and fail on a method without it.
-2. `make agent-check` and `make agent-test`: the linters, the pages and snippets against a fresh render, which also holds each snapshot to its contract, its files and its sample, the lockstep versions and the tests.
+2. `make agent-check`: the linters, the pages and snippets against a fresh render, which also holds each snapshot to its contract, its files and its sample, and the lockstep versions. The tests run in CI on your pull request; to see the ones that hold the new method to its `RIGHT_OUTPUTS` entry before you push, run `make test TEST=TestShape`.
 3. `make check-cookbook`, which is what CI runs on your pull request: it adds the links, where the new sample is reported as not published, the library's snapshot, and `make check-recipe-types`, which type-checks the page's snippet files against the SDK and the method's generated types, each in its own environment.
 4. `make check-hosted`, by hand, since CI holds no key: every package validates on production and its contract is current, and every address validates, the new method's being reported as not released until the next release carries it. It spends nothing.
 5. An entry in `CHANGELOG.md` under `## [Unreleased]`, in `### Added`, naming the method's title and what it shows, in the file's own style.
