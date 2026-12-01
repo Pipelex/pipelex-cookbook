@@ -4,9 +4,9 @@ description: >
   Cut a release of pipelex-cookbook, the house's example methods with their
   generated pages, the recipes and the tutorial: the release/vX.Y.Z worktree, the
   pyproject.toml bump and the uv.lock that follows, the manifests and pages at the
-  new tag, the changelog entry, the lint, render, hosted and test gates, one
-  commit, and a pull request to
-  main that creates the GitHub Release on merge. Use when the user says
+  new tag, the changelog entry, the lint, render and hosted gates, one
+  commit, and a pull request to main, whose green CI is the test gate, that
+  creates the GitHub Release on merge. Use when the user says
   "release", "cut a release", "bump version", "prepare a release", "new version",
   "make a release", "ship it", "create release branch", "promote dev to main", or
   any variation of shipping a new version of the cookbook. Changelog content
@@ -50,7 +50,8 @@ Run in the worktree, in this order, before the commit:
 
 1. `make agent-check` — `fix-unused-imports`, then `format` (`ruff format` and `plxt fmt`), `lint` (`ruff check --fix` and `plxt lint`), `pyright` and `mypy`, then `check-render` and `check-lockstep`, which fail when a page, a snippet file or a manifest was left at the previous version, and `check-recipes` and `check-codegen`. **It rewrites files**, so whatever it touched joins the release commit. Red blocks the release: fix the code, never loosen the target. The `plxt` half matters most here, because `lint-check.yml` runs only the ruff, pyright and mypy merge checks — the formatting and linting of the `.mthds` and TOML sources is enforced by this gate and nowhere else.
 2. `make check-hosted` — the checks that call production, with `PIPELEX_API_KEY` set; none spends inference. `check-methods` validates every method and every tutorial lesson from its files and fails when a `contract.json` no longer matches what production says, and `check-addresses` validates every page's address at the new tag, every address a recipe names, and every library method the front page lists. Before the merge that tag does not exist, so every method reads `·`, not released yet, which is expected; a `✗` from either blocks the release. CI holds no key, so this gate runs here and nowhere else.
-3. `make agent-test` — the tooling's pytest suite, quiet unless it fails. `tests-check.yml` runs the same suite with `make gha-tests` on the pull request across its 3.11, 3.12 and 3.13 matrix, so a green run here on one Python is not a promise of the other two — but a red one here is a red pull request.
+
+The tooling's tests are not a laptop gate. In this public repository an agent never runs the full suite locally, a release included: `tests-check.yml` runs it with `make gha-tests` on the release pull request across its 3.11, 3.12 and 3.13 matrix, and that run, green on the pull request's last head, is the test gate before the merge. A failure there is fixed on the release branch and pushed, and the push's own run is the next answer; a focused local run of the failing tests (`make test TEST=<expression>`) is how to iterate on the fix.
 
 ## The release commit
 
@@ -62,7 +63,7 @@ Run in the worktree, in this order, before the commit:
 - `version-check.yml` (pull requests to `main`) — the `pyproject.toml` version equals the version in the branch name. It asserts nothing about the version already on `main`. A head that is not a release branch does not slip past it: the `exit 0` in its first step ends that step alone, and the comparison that follows then fails on an empty branch version.
 - `changelog-check.yml` (pull requests to `main`, and only when the head starts with `release/v`) — `CHANGELOG.md` carries a `## [vX.Y.Z] - ` heading for the version in the branch name. It asserts nothing about `[Unreleased]`; leaving none behind is the play's rule, not CI's.
 - `lint-check.yml` (every pull request) — the ruff format, ruff lint, pyright and mypy merge checks on 3.11, 3.12 and 3.13, each leg installing with `make install`; the aggregator job `Lint (all versions)` rolls them up. `dev`'s ruleset requires every leg by name, `Lint (3.11)` to `Lint (3.13)` and `Tests check (3.11)` to `Tests check (3.13)`, so a leg dropped from a matrix never posts its context and every pull request into `dev` is refused until the ruleset changes.
-- `tests-check.yml` (every pull request) — `make gha-tests`, the tooling's tests, on the same Python matrix.
+- `tests-check.yml` (every pull request) — `make gha-tests`, the tooling's whole test suite, on the same Python matrix. Since no laptop runs that suite, this is the release's test gate: the release is not merged until every leg is green on the pull request's last head.
 - `methods-check.yml` (every pull request) — `make check-cookbook`: the pages and their snippet files match a fresh render, every manifest carries the version, and every sample link answers. A method page's own links at the new tag answer only once the tag exists, and the check reports them as not published rather than failing.
 - The CLA Assistant — the CLA Assistant is not a workflow of this repository: the organization ruleset `cla` (github-manager's `config/organization.yaml`) runs Pipelex/.github's `cla.yml` on every pull request into `dev`, and on none into `main`.
 
