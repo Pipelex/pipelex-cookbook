@@ -29,7 +29,7 @@
 
 <!--
 Adapted from the onboarding source's front-door and api-key assemblies, last re-read against the rendered files at
-Pipelex/.github@f3e6062 (onboarding/rendered/front-door.md and onboarding/rendered/api-key.md). Every command, and every
+Pipelex/.github@938c4de (onboarding/rendered/front-door.md and onboarding/rendered/api-key.md). Every command, and every
 sentence on setting up a door, is a block's own words, so a change lands in the blocks first and is then carried here; where
 a sentence of the blocks says "it" for the agent of the sentence before, which this page does not carry, the agent is named.
 This page's own are the headings, the sentences sending a reader to a method's page, the two lists `make render` writes between
@@ -88,6 +88,8 @@ Then start Codex. Its first session with the plugin opens a **Hooks need review*
 </details>
 
 <details open><summary><b>Mistral Vibe</b></summary>
+
+If you set `PIPELEX_HOME`, add `--env PIPELEX_HOME=<folder>` to the `vibe mcp add` line before you run it: Vibe hands the Pipelex tools none of your shell's variables, and a second `vibe mcp add pipelex` is refused.
 
 ```bash
 # Get the plugin and link it into Vibe's plugins folder
