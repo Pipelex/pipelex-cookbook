@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **The front page's coding-agent door follows the plugin's current install**: it opens with the login, `npx -y @pipelex/mcp@latest login`, which saves your Pipelex key once for every agent, installs the plugin in Codex with `codex plugin add pipelex@pipelex-plugins` before trusting its hook, gives Claude Code its key through `/plugin configure`, and adds Mistral Vibe beside Claude Code and Codex, its plugin linked from a copy of `Pipelex/pipelex-plugins` and its tools added with `vibe mcp add`.
+
 ## [v0.20.7] - 2026-11-06
 
 ### Security
