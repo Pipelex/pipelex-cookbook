@@ -94,7 +94,7 @@ That file is the whole run: it holds the main output exactly as the API returned
 
 ## How it is built
 
-The recipe is a request to your agent, so it carries no code: the plugin's [`/pipelex-run`](https://github.com/Pipelex/pipelex-plugins/blob/main/pipelex/skills/pipelex-run/SKILL.md) skill does the work through the Pipelex tools.
+The recipe is a request to your agent, so it carries no code: the plugin's [`/pipelex-run`](https://github.com/Pipelex/pipelex-plugins/blob/main/pipelex-code/skills/pipelex-run/SKILL.md) skill does the work through the Pipelex tools.
 
 - **The inputs.** The agent takes the address as the method's `method_ref`, reads the document's link and the question from your request, and checks them against the method's input template (`mthds_inputs_template`). Had you not given them, it would look for the method's inputs in `./answer_from_documents/`, the directory named after the address, where `/pipelex-inputs` writes them.
 - **The proof.** `mthds_validate` validates the method at its address before any credit is spent, and a dry run ends there. A published method that fails validation is reported with its address and its tag, and is not yours to repair: another tag, or its publisher, is the fix.
