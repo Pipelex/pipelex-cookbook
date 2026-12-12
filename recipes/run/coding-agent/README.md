@@ -1,6 +1,6 @@
 # A run in your coding agent, followed later by its id
 
-A run does not need anyone to wait for it. In Claude Code or Codex with the Pipelex plugin, you ask for a run in a sentence: `/pipelex-run` checks the method at its address, starts the run and gives you its id at once. The run carries on server-side, and from any later session, in any directory, the id alone is enough for your agent to tell you how the run is going, show you its results and save them. This recipe does it with the cookbook's [document question answering](https://github.com/Pipelex/pipelex-cookbook/tree/v0.20.0/methods/answer_from_documents) method, on its sample: the European Commission's guidelines on the definition of an AI system under the AI Act, and a question a customer support team asks about a tool of its own. The method answers from the documents it is given, quoting the passages its answer rests on with their pages.
+A run does not need anyone to wait for it. In Claude Code or Codex with the Pipelex Code plugin, you ask for a run in a sentence: `/pipelex-run` checks the method at its address, starts the run and gives you its id at once. The run carries on server-side, and from any later session, in any directory, the id alone is enough for your agent to tell you how the run is going, show you its results and save them. This recipe does it with the cookbook's [document question answering](https://github.com/Pipelex/pipelex-cookbook/tree/v0.20.0/methods/answer_from_documents) method, on its sample: the European Commission's guidelines on the definition of an AI system under the AI Act, and a question a customer support team asks about a tool of its own. The method answers from the documents it is given, quoting the passages its answer rests on with their pages.
 
 It shows what the agent does with a published method:
 
@@ -10,7 +10,7 @@ It shows what the agent does with a published method:
 
 ## What it needs
 
-- Claude Code or Codex with the Pipelex plugin and your Pipelex API key, set up as the plugin's [quick start](https://github.com/Pipelex/pipelex-plugins#quick-start) says. Claude Code also loads what you have added to your Claude account, so if you added the Pipelex MCP to Claude, Claude Code has it too. An agent with the plugin does not need the Pipelex MCP, and there is nothing to turn off: when both are present, the Pipelex MCP defers to the plugin's tools.
+- Claude Code or Codex with the Pipelex Code plugin and your Pipelex API key, set up as the plugin's [quick start](https://github.com/Pipelex/pipelex-plugins#quick-start) says. Claude Code also loads what you have added to your Claude account, so if you added the Pipelex MCP to Claude, Claude Code has it too. An agent with the plugin does not need the Pipelex MCP, and there is nothing to turn off: when both are present, the Pipelex MCP defers to the plugin's tools.
 - Credit on your Pipelex account: the answer is one run on the hosted API and spends credit, while following it, reading its results and saving them spend none.
 
 ## Run it
@@ -94,7 +94,7 @@ That file is the whole run: it holds the main output exactly as the API returned
 
 ## How it is built
 
-The recipe is a request to your agent, so it carries no code: the plugin's [`/pipelex-run`](https://github.com/Pipelex/pipelex-plugins/blob/main/pipelex/skills/pipelex-run/SKILL.md) skill does the work through the Pipelex tools.
+The recipe is a request to your agent, so it carries no code: the plugin's [`/pipelex-run`](https://github.com/Pipelex/pipelex-plugins/blob/main/pipelex-code/skills/pipelex-run/SKILL.md) skill does the work through the Pipelex tools.
 
 - **The inputs.** The agent takes the address as the method's `method_ref`, reads the document's link and the question from your request, and checks them against the method's input template (`mthds_inputs_template`). Had you not given them, it would look for the method's inputs in `./answer_from_documents/`, the directory named after the address, where `/pipelex-inputs` writes them.
 - **The proof.** `mthds_validate` validates the method at its address before any credit is spent, and a dry run ends there. A published method that fails validation is reported with its address and its tag, and is not yours to repair: another tag, or its publisher, is the fix.

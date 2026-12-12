@@ -79,7 +79,7 @@ With the Pipelex MCP in ChatGPT or Claude ([add it once](https://docs.pipelex.co
 Run github.com/Pipelex/pipelex-cookbook/answer_from_documents@v0.20.7 on https://raw.githubusercontent.com/Pipelex/pipelex-cookbook/main/assets/answer_from_documents/ai_system_definition_guidelines.pdf, with the other sample inputs in https://raw.githubusercontent.com/Pipelex/pipelex-cookbook/v0.20.7/methods/answer_from_documents/inputs.json
 ```
 
-In ChatGPT you can attach your own file instead of the link; Claude takes a link. In Claude Code or Codex with the [Pipelex plugin](https://github.com/Pipelex/pipelex-plugins), the same sentence runs through `/pipelex-run`.
+In ChatGPT you can attach your own file instead of the link; Claude takes a link. In Claude Code or Codex with the [Pipelex Code plugin](https://github.com/Pipelex/pipelex-plugins), the same sentence runs through `/pipelex-run`.
 
 ## Put it in your code
 
