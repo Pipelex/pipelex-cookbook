@@ -241,7 +241,7 @@ Lucien Marroway writes a quick phone-style email asking where to download the VA
 
 ## Try it in your chatbot
 
-With the Pipelex MCP in ChatGPT or Claude ([add it once](https://github.com/Pipelex/pipelex-mcp)), ask:
+With the Pipelex MCP in ChatGPT or Claude ([add it once](https://docs.pipelex.com/latest/get-started/quick-start/#run-your-methods-from-your-chatbot)), ask:
 
 ```text
 Run github.com/Pipelex/pipelex-cookbook/gen_synthetic_data@v0.20.7 with the sample inputs in https://raw.githubusercontent.com/Pipelex/pipelex-cookbook/v0.20.7/methods/gen_synthetic_data/inputs.json

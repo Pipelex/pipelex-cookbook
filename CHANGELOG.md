@@ -4,7 +4,8 @@
 
 ### Changed
 
-- **The front page's coding-agent door follows the plugin's current install**: it opens with the login, `npx -y @pipelex/mcp@latest login`, which saves your Pipelex key once for every agent, installs the plugin in Codex with `codex plugin add pipelex@pipelex-plugins` before trusting its hook, gives Claude Code its key through `/plugin configure`, and adds Mistral Vibe beside Claude Code and Codex, its plugin linked from a copy of `Pipelex/pipelex-plugins` and its tools added with `vibe mcp add`.
+- **The front page's coding-agent door follows the plugin's current install**: it opens with the login, `npx -y @pipelex/code-mcp@latest login`, which saves your Pipelex key once for every agent, installs the plugin in Codex with `codex plugin add pipelex@pipelex-plugins` before trusting its hook, gives Claude Code its key through `/plugin configure`, and adds Mistral Vibe beside Claude Code and Codex, its plugin linked from a copy of `Pipelex/pipelex-plugins` and its tools added with `vibe mcp add`, which starts the local server from its npm package `@pipelex/code-mcp`.
+- **Each method page's chatbot door links the Pipelex documentation**: its "add it once" link now opens the quick start's section on adding the Pipelex MCP to your chatbot, instead of a repository on GitHub.
 
 ## [v0.20.7] - 2026-11-06
 
