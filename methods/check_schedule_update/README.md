@@ -124,7 +124,7 @@ With the Pipelex MCP in ChatGPT or Claude ([add it once](https://docs.pipelex.co
 Run github.com/Pipelex/pipelex-cookbook/check_schedule_update@v0.20.7 on https://raw.githubusercontent.com/Pipelex/pipelex-cookbook/main/assets/check_schedule_update/summary_schedule_update.png, with the other sample inputs in https://raw.githubusercontent.com/Pipelex/pipelex-cookbook/v0.20.7/methods/check_schedule_update/inputs.json
 ```
 
-In ChatGPT you can attach your own file instead of the link; Claude takes a link. In Claude Code or Codex with the [Pipelex plugin](https://github.com/Pipelex/pipelex-plugins), the same sentence runs through `/pipelex-run`.
+In ChatGPT you can attach your own file instead of the link; Claude takes a link. In Claude Code or Codex with the [Pipelex Code plugin](https://github.com/Pipelex/pipelex-plugins), the same sentence runs through `/pipelex-run`.
 
 ## Put it in your code
 

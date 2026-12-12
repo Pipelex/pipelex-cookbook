@@ -11,7 +11,7 @@ It shows what designing a method involves today:
 
 ## What it needs
 
-- Claude Code or Codex with the Pipelex plugin and your Pipelex API key, set up as the plugin's [quick start](https://github.com/Pipelex/pipelex-plugins#quick-start) says, started in the directory the method goes into: the plugin's tools read and write files in the directory your agent was started in.
+- Claude Code or Codex with the Pipelex Code plugin and your Pipelex API key, set up as the plugin's [quick start](https://github.com/Pipelex/pipelex-plugins#quick-start) says, started in the directory the method goes into: the plugin's tools read and write files in the directory your agent was started in.
 - `uv`, or Python 3 with `venv`, which `/pipelex-synthetic-inputs` uses to render the test documents with Python code on your machine.
 - Credit on your Pipelex account: each run of the method is one run on the hosted API, and the lab's budget bounds how many it starts. Designing, validating, editing and making the test documents spend none.
 
@@ -78,7 +78,7 @@ Two cases passing prove the method on those two cases. The lab's next step names
 
 ## How it is built
 
-The recipe is a request to your agent, so it carries no code: the Pipelex plugin's skills do the work through the Pipelex tools, and `/pipelex-lab` calls the others.
+The recipe is a request to your agent, so it carries no code: the Pipelex Code plugin's skills do the work through the Pipelex tools, and `/pipelex-lab` calls the others.
 
 - **The design.** [`/pipelex-design`](https://github.com/Pipelex/pipelex-plugins/blob/main/pipelex/skills/pipelex-design/SKILL.md) turns the sentence into the concepts and pipes of a `.mthds` file, and validates it with `mthds_validate` until it is valid and runnable.
 - **The experiment.** [`/pipelex-lab`](https://github.com/Pipelex/pipelex-plugins/blob/main/pipelex/skills/pipelex-lab/SKILL.md) writes the brief, the cases and their keys under `lab/<method>/`, proposes the budget, and stops for your go. Its log records every run with its cost, its score and the lines it failed, and ends each series on a scorecard; a log already there is continued, never restarted. When the directory is a git repository, the log names the commit each series started from, so that a fix can be undone; the proof of this recipe ran outside one, and the lab kept a copy of the method as it was instead.

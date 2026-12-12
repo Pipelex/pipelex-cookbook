@@ -2,7 +2,7 @@
 
 Welcome to the Pipelex tutorials! Learn how to build AI pipelines step by step.
 
-> **Note**: The easiest way to make a method is to ask your coding agent, with the Pipelex plugin, as the cookbook's [front page](../README.md#try-a-method-in-a-minute) shows. These tutorials teach you to write one by hand, and to run it from your terminal, on the hosted Pipelex API or on your own machine.
+> **Note**: The easiest way to make a method is to ask your coding agent, with the Pipelex Code plugin, as the cookbook's [front page](../README.md#try-a-method-in-a-minute) shows. These tutorials teach you to write one by hand, and to run it from your terminal, on the hosted Pipelex API or on your own machine.
 
 ## Tutorials
 

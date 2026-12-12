@@ -4,7 +4,7 @@ A cookbook method is an example: a short story with a before and an after. A per
 
 An example is not a test. Its input is what the person typically receives, with no planted fact, edge case or trap, and nothing in the package or on its page says which facts a run must find. Hardening a method against hard cases is worth doing, but it happens elsewhere, and none of it enters the cookbook.
 
-You need a `PIPELEX_API_KEY` in your `.env`, as [CONTRIBUTING.md](../CONTRIBUTING.md) says, and the Pipelex plugin in your coding agent, installed as [pipelex-plugins](https://github.com/Pipelex/pipelex-plugins) says.
+You need a `PIPELEX_API_KEY` in your `.env`, as [CONTRIBUTING.md](../CONTRIBUTING.md) says, and the Pipelex Code plugin in your coding agent, installed as [pipelex-plugins](https://github.com/Pipelex/pipelex-plugins) says.
 
 ## 1. The pitch
 
@@ -47,7 +47,7 @@ If you are unsure whether the example fits, open a GitHub Discussion with the pi
 
 ## 4. The build
 
-Build the method the way a user of Pipelex builds one: with the Pipelex plugin, from the pitch and the sketch, in `methods/<name>/`, with the sample under `assets/<name>/`.
+Build the method the way a user of Pipelex builds one: with the Pipelex Code plugin, from the pitch and the sketch, in `methods/<name>/`, with the sample under `assets/<name>/`.
 
 1. **Design it** with `/pipelex-design`, giving it the pitch and the sketch as the brief. The sketch's columns and fields become the output concept's fields, and the company's rules, its policy, checklist or criteria, are written into the method, in its prompts or as an input the person supplies, so that they are applied the same way every time.
 2. **Run it on the real sample**, preparing the inputs with `/pipelex-inputs` and running with `/pipelex-run`, which validates the method before it spends anything. Each run spends inference credit on the account your key belongs to, as every run of a method does.

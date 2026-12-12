@@ -24,7 +24,7 @@ make -C dpe-app serve
 
 The first command writes the app into `dpe-app/`, commits the template as it came, and then generates the method's part of it, which it leaves uncommitted for you to read before you commit it. The second starts the development server in the background and prints its URL once the page answers. Open it, drop the [sample DPE](https://raw.githubusercontent.com/Pipelex/pipelex-cookbook/v0.20.4/assets/extract_dpe/synthetic_dpe.pdf), a fictional one made for the example, on the form and run it. `make -C dpe-app stop` stops the server.
 
-Your agent does the same with `/pipelex-scaffold` from the Pipelex plugin: ask it to make an app for the address.
+Your agent does the same with `/pipelex-scaffold` from the Pipelex Code plugin: ask it to make an app for the address.
 
 ### Build it for production
 

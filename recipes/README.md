@@ -45,7 +45,7 @@ These recipes turn a method into a web app whose form and result view come from 
 
 ## Make it yours
 
-These recipes make a method your own from your coding agent, with the [Pipelex plugin](https://github.com/Pipelex/pipelex-plugins#quick-start): a published method copied and changed, or a new one designed from a sentence, each proven before it is kept. Each run spends credit on your Pipelex account.
+These recipes make a method your own from your coding agent, with the [Pipelex Code plugin](https://github.com/Pipelex/pipelex-plugins#quick-start): a published method copied and changed, or a new one designed from a sentence, each proven before it is kept. Each run spends credit on your Pipelex account.
 
 | Recipe | What it shows | Method |
 |---|---|---|
