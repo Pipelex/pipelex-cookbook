@@ -101,7 +101,7 @@ The deadline, budget and evaluation criteria are met; eligibility is not stated,
 
 ## Try it in your chatbot
 
-With the Pipelex MCP in ChatGPT or Claude ([add it once](https://github.com/Pipelex/pipelex-mcp)), ask:
+With the Pipelex MCP in ChatGPT or Claude ([add it once](https://docs.pipelex.com/latest/get-started/quick-start/#run-your-methods-from-your-chatbot)), ask:
 
 ```text
 Run github.com/Pipelex/pipelex-cookbook/qualify_bid@v0.20.7 on https://raw.githubusercontent.com/Pipelex/pipelex-cookbook/main/assets/qualify_bid/advanced_digital_skills_info_day.pdf, with the other sample inputs in https://raw.githubusercontent.com/Pipelex/pipelex-cookbook/v0.20.7/methods/qualify_bid/inputs.json

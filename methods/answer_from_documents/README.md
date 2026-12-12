@@ -73,7 +73,7 @@ This conclusion assumes the tool does nothing beyond fixed category matching and
 
 ## Try it in your chatbot
 
-With the Pipelex MCP in ChatGPT or Claude ([add it once](https://github.com/Pipelex/pipelex-mcp)), ask:
+With the Pipelex MCP in ChatGPT or Claude ([add it once](https://docs.pipelex.com/latest/get-started/quick-start/#run-your-methods-from-your-chatbot)), ask:
 
 ```text
 Run github.com/Pipelex/pipelex-cookbook/answer_from_documents@v0.20.7 on https://raw.githubusercontent.com/Pipelex/pipelex-cookbook/main/assets/answer_from_documents/ai_system_definition_guidelines.pdf, with the other sample inputs in https://raw.githubusercontent.com/Pipelex/pipelex-cookbook/v0.20.7/methods/answer_from_documents/inputs.json

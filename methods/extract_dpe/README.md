@@ -52,7 +52,7 @@ Run on production on 27 September 2026, from the package's files, in 24 seconds.
 
 ## Try it in your chatbot
 
-With the Pipelex MCP in ChatGPT or Claude ([add it once](https://github.com/Pipelex/pipelex-mcp)), ask:
+With the Pipelex MCP in ChatGPT or Claude ([add it once](https://docs.pipelex.com/latest/get-started/quick-start/#run-your-methods-from-your-chatbot)), ask:
 
 ```text
 Run github.com/Pipelex/pipelex-cookbook/extract_dpe@v0.20.7 on https://raw.githubusercontent.com/Pipelex/pipelex-cookbook/main/assets/extract_dpe/synthetic_dpe.pdf
