@@ -7,6 +7,10 @@
 - **The front page's coding-agent door installs the Pipelex Code plugin**: it opens with the login, `npx -y @pipelex/code-mcp@latest login`, which saves your Pipelex key once for every agent, installs the plugin as `pipelex-code@pipelex-plugins`, in Codex with `codex plugin add pipelex-code@pipelex-plugins` before trusting its hook, gives Claude Code its key through `/plugin configure pipelex-code@pipelex-plugins`, and adds Mistral Vibe beside Claude Code and Codex, its plugin linked from `pipelex-code-vibe` in a copy of `Pipelex/pipelex-plugins` as `plugins/pipelex-code`, its skills named `/pipelex-code:` and its tools added with `vibe mcp add pipelex-code`, which starts the local server from its npm package `@pipelex/code-mcp`. The method pages, the recipes, the tutorial and the contributing guide name the Pipelex Code plugin too, and the recipes' skill links open its skills under `pipelex-code/skills/`, where the old `pipelex/skills/` links no longer led.
 - **Each method page's chatbot door links the Pipelex documentation**: its "add it once" link now opens the quick start's section on adding the Pipelex MCP to your chatbot, instead of a repository on GitHub.
 
+### Security
+
+- **Locked `axios` and `semver` versions**: every TypeScript recipe and the method pages' TypeScript snippets install `axios` 1.23.0 and `semver` 7.8.6 from their lockfiles, past their published security advisories. No recipe or snippet code changes.
+
 ## [v0.20.7] - 2026-11-06
 
 ### Security
